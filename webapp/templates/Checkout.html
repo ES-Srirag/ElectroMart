@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Checkout - Electro Ecommerce</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,700" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'web/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/slick.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/slick-theme.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/nouislider.min.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/style.css' %}">
+</head>
+
+<body>
+
+<!-- MAIN HEADER -->
+<div id="header">
+    <div class="container">
+        <div class="row">
+
+            <!-- LOGO -->
+<div class="col-md-4 col-sm-4 col-xs-6">
+  <div class="header-logo">
+    <a href="{% url 'home_page' %}" class="logo" style="text-decoration: none;">
+      <h2 style="color: white; padding-top: 10px; margin-left: -8px;">
+        <i class="bi bi-cart-plus-fill" style="color: rgb(227, 41, 41); margin-right: 6px;"></i>
+        ELECTRO MART
+      </h2>
+    </a>
+  </div>
+</div>
+<!-- /LOGO -->
+
+
+            <!-- ACCOUNT / CART -->
+            <div class="col-md-8 col-sm-8 col-xs-6">
+                <div class="header-ctn pull-right">
+
+                    <!-- Login / Account -->
+                    <div>
+                        {% if request.session.Name %}
+                            <a href="{% url 'user_logout' %}">
+                                <i class="fa fa-user-o"></i>
+                                <span>Hi, {{ request.session.Name }}</span>
+                            </a>
+                        {% else %}
+                            <a href="{% url 'login' %}">
+                                <i class="fa fa-user-o"></i>
+                                <span>Login</span>
+                            </a>
+                        {% endif %}
+                    </div>
+                    <!-- /Login -->
+
+                    <!-- Cart -->
+                    <div>
+                        <a href="{% url 'add_cart' %}">
+                            <i class="fa fa-shopping-cart"></i>
+                            <span>Cart</span>
+                            <div class="qty">{{ cart_total }}</div>
+                        </a>
+                    </div>
+                    <!-- /Cart -->
+
+                    <!-- Mobile Menu Toggle -->
+                    <div class="menu-toggle">
+                        <a href="#">
+                            <i class="fa fa-bars"></i>
+                            <span>Menu</span>
+                        </a>
+                    </div>
+                    <!-- /Menu Toggle -->
+
+                </div>
+            </div>
+            <!-- /ACCOUNT -->
+
+        </div>
+    </div>
+</div>
+<!-- /MAIN HEADER -->
+
+
+    <!-- NAVIGATION -->
+    <nav id="navigation">
+        <div class="container">
+            <div id="responsive-nav">
+                <ul class="main-nav nav navbar-nav">
+                    <li><a href="{% url 'home_page' %}">Home</a></li>
+                    <li><a href="{% url 'about_page' %}">About us</a></li>
+
+                    <li class="dropdown">
+                        <a class="dropdown-toggle" data-toggle="dropdown">Categories</a>
+                        <ul class="dropdown-menu">
+                            {% for i in category %}
+                            <li><a href="{% url 'filtered_products' product_category=i.category_name %}">
+                                {{ i.category_name }}
+                            </a></li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+
+                    <li><a href="{% url 'popular_products' %}">Popular</a></li>
+                    <li><a href="{% url 'contact_us' %}">Contact us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- /NAVIGATION -->
+
+<section class="site-section" style="padding:50px 0; background:#f9f9f9;">
+    <div class="container">
+
+        <h2 class="text-center" style="margin-bottom:50px; font-weight:bold;">Checkout</h2>
+
+        <div class="row">
+
+            <!-- Billing Details -->
+            <div class="col-lg-7 col-md-7 col-sm-12">
+                <div class="panel panel-default">
+                    <div class="panel-heading text-center"><h3>Billing Details</h3></div>
+                    <div class="panel-body">
+
+                        <form method="POST" action="{% url 'checkout_save' %}">
+                            {% csrf_token %}
+
+                            <div class="row">
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>First Name</label>
+                                        <input type="text" name="first_name" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Last Name</label>
+                                        <input type="text" name="last_name" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-12">
+                                    <div class="form-group">
+                                        <label>Country</label>
+                                        <select class="form-control" name="country">
+                                            <option>India</option>
+                                            <option>France</option>
+                                            <option>Italy</option>
+                                            <option>Japan</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Street Address</label>
+                                        <input type="text" name="address1" class="form-control" placeholder="House number and street name" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Address Line 2</label>
+                                        <input type="text" name="address2" class="form-control" placeholder="Apartment, suite, unit (optional)">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Town / City</label>
+                                        <input type="text" name="city" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Postcode / ZIP</label>
+                                        <input type="number" name="zipcode" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Phone</label>
+                                        <input type="tel" name="phone" class="form-control" required>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label>Email Address</label>
+                                        <input type="email" name="email" class="form-control" required>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <button type="submit" class="btn btn-danger btn-block" style="padding:12px 0; margin-top:15px;">Proceed to Payment</button>
+
+                        </form>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cart Summary & Payment -->
+            <div class="col-lg-5 col-md-5 col-sm-12">
+
+                <!-- Cart Totals -->
+                <div class="panel panel-default">
+                    <div class="panel-heading text-center"><h4>Cart Totals</h4></div>
+                    <div class="panel-body">
+
+                        <ul class="list-group">
+                            <li class="list-group-item clearfix">
+                                Subtotal
+                                <span class="pull-right">₹{{ subtotal }}</span>
+                            </li>
+                            <li class="list-group-item clearfix">
+                                Delivery Charge
+                                <span class="pull-right">₹{{ delivery_charge }}</span>
+                            </li>
+                            <li class="list-group-item clearfix" style="font-weight:bold; background:#d9534f; color:#fff;">
+                                Total
+                                <span class="pull-right">₹{{ total }}</span>
+                            </li>
+                        </ul>
+
+                    </div>
+                </div>
+
+                <!-- Payment Methods -->
+
+
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+		<!-- FOOTER -->
+<footer id="footer">
+
+    <!-- Bottom Footer -->
+    <div id="bottom-footer" class="section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <span class="copyright">
+                        © 2025 ElectroMart. All Rights Reserved.
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /Bottom Footer -->
+</footer>
+<!-- /FOOTER -->
+
+
+    <!-- JS -->
+    <script src="{% static 'web/js/jquery.min.js' %}"></script>
+    <script src="{% static 'web/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'web/js/slick.min.js' %}"></script>
+    <script src="{% static 'web/js/nouislider.min.js' %}"></script>
+    <script src="{% static 'web/js/jquery.zoom.min.js' %}"></script>
+    <script src="{% static 'web/js/main.js' %}"></script>
+
+</body>
+</html>

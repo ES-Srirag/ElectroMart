@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		 <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+
+		<title>Electro - HTML Ecommerce Template</title>
+
+		<!-- Google font -->
+		<link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,700" rel="stylesheet">
+
+		<!-- Bootstrap -->
+		<link type="text/css" rel="stylesheet" href="{% static 'web/css/bootstrap.min.css' %}"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+		<!-- Slick -->
+		<link type="text/css" rel="stylesheet" href="{% static 'web/css/slick.css' %}"/>
+		<link type="text/css" rel="stylesheet" href="{% static 'web/css/slick-theme.css' %}"/>
+
+		<!-- nouislider -->
+		<link type="text/css" rel="stylesheet" href="{% static 'web/css/nouislider.min.css' %}"/>
+
+		<!-- Font Awesome Icon -->
+		<link rel="stylesheet" href="{% static 'web/css/font-awesome.min.css' %}">
+
+		<!-- Custom stlylesheet -->
+		<link type="text/css" rel="stylesheet" href="{% static 'web/css/style.css' %}"/>
+
+		<!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+		<!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+		<!--[if lt IE 9]>
+		  <script src="https://oss.maxcdn.com/html5shiv/3.7.3/html5shiv.min.js"></script>
+		  <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+		<![endif]-->
+
+    </head>
+	<body>
+<!-- MAIN HEADER -->
+<div id="header">
+    <div class="container">
+        <div class="row">
+
+           <!-- LOGO -->
+<div class="col-md-4 col-sm-4 col-xs-6">
+  <div class="header-logo">
+    <a href="{% url 'home_page' %}" class="logo" style="text-decoration: none;">
+      <h1 style="color: white; padding-top: 10px; margin-left: -8px;">
+        <i class="bi bi-cart-plus-fill" style="color: rgb(227, 41, 41); margin-right: 6px;"></i>
+        ELECTRO MART
+      </h1>
+    </a>
+  </div>
+</div>
+<!-- /LOGO -->
+
+            <!-- ACCOUNT / CART -->
+            <div class="col-md-8 col-sm-8 col-xs-6">
+                <div class="header-ctn pull-right">
+
+                    <!-- Login / Account -->
+                    <div>
+                        {% if request.session.Name %}
+                            <a href="{% url 'user_logout' %}">
+                                <i class="fa fa-user-o"></i>
+                                <span>Hi, {{ request.session.Name }}</span>
+                            </a>
+                        {% else %}
+                            <a href="{% url 'login' %}">
+                                <i class="fa fa-user-o"></i>
+                                <span>Login</span>
+                            </a>
+                        {% endif %}
+                    </div>
+                    <!-- /Login -->
+
+                    <!-- Cart -->
+                    <div>
+                        <a href="{% url 'add_cart' %}">
+                            <i class="fa fa-shopping-cart"></i>
+                            <span>Cart</span>
+                            <div class="qty">{{ cart_total }}</div>
+                        </a>
+                    </div>
+                    <!-- /Cart -->
+
+                    <!-- Mobile Menu Toggle -->
+                    <div class="menu-toggle">
+                        <a href="#">
+                            <i class="fa fa-bars"></i>
+                            <span>Menu</span>
+                        </a>
+                    </div>
+                    <!-- /Menu Toggle -->
+
+                </div>
+            </div>
+            <!-- /ACCOUNT -->
+
+        </div>
+    </div>
+</div>
+<!-- /MAIN HEADER -->
+
+
+		<!-- NAVIGATION -->
+		<nav id="navigation">
+			<!-- container -->
+			<div class="container">
+				<!-- responsive-nav -->
+				<div id="responsive-nav">
+					<!-- NAV -->
+<ul class="main-nav nav navbar-nav">
+    <li><a href="{% url 'home_page' %}">Home</a></li>
+    <li><a href="{% url 'about_page' %}">About us</a></li>
+
+    <!-- Dropdown Menu -->
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Categories <span class="caret"></span>
+        </a>
+        <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+            {% for i in category %}
+			<li><a href="{% url 'filtered_products' product_category=i.category_name %}">{{i.category_name}}</a></li>
+			{% endfor %}
+        </ul>
+    </li>
+
+    <li><a href="{% url 'popular_products' %}">Popular</a></li>
+    <li  class="active"><a href="{% url 'contact_us' %}">Contact us</a></li>
+</ul>
+
+					<!-- /NAV -->
+				</div>
+				<!-- /responsive-nav -->
+			</div>
+			<!-- /container -->
+		</nav>
+		<!-- /NAVIGATION -->
+
+<!-- CONTACT US SECTION -->
+<div class="section" style="background-color: #f8f8f8; padding: 60px 0;">
+    <div class="container">
+        <div class="row">
+
+            <!-- Left: Contact Form -->
+            <div class="col-md-6 col-sm-12">
+                <h2 style="font-weight: 700; color: #222; margin-bottom: 20px;">Get in Touch</h2>
+                <p style="color: #555; font-size: 16px; line-height: 1.7; margin-bottom: 30px;">
+                    We'd love to hear from you! Whether you have questions, ideas, or collaboration opportunities — 
+                    feel free to reach out. Our team will get back to you as soon as possible.
+                </p>
+
+                <form action="{% url 'save_contact' %}" method="POST">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label for="name" style="font-weight: 600;">Your Name</label>
+                        <input type="text" id="name" name="name" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="contact" style="font-weight: 600;">Your Email</label>
+                        <input type="email" id="contact" name="contact" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject" style="font-weight: 600;">Subject</label>
+                        <input type="text" id="subject" name="subject" class="form-control" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message" style="font-weight: 600;">Your Message</label>
+                        <textarea id="message" name="message" class="form-control" rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit" style="background-color: #D10024; color: #fff; 
+                        padding: 10px 30px; border-radius: 25px; font-weight: 600; border: none;">
+                        Submit
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right: Contact Info -->
+            <div class="col-md-6 col-sm-12" style="margin-top: 30px;">
+                <h3 style="font-weight: 700; color: #222; margin-bottom: 20px;">Contact Information</h3>
+                <p style="color: #555; font-size: 16px; line-height: 1.7;">
+                    <strong>Address:</strong> 123 Main Street, Your City, Country<br>
+                    <strong>Email:</strong> info@example.com<br>
+                    <strong>Phone:</strong> +1 234 567 890<br>
+                </p>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+		<!-- FOOTER -->
+<footer id="footer">
+
+    <!-- Bottom Footer -->
+    <div id="bottom-footer" class="section">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 text-center">
+                    <span class="copyright">
+                        © 2025 ElectroMart. All Rights Reserved.
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /Bottom Footer -->
+</footer>
+<!-- /FOOTER -->
+
+		<!-- jQuery Plugins -->
+		<script src="{% static 'web/js/jquery.min.js' %}"></script>
+		<script src="{% static 'web/js/bootstrap.min.js' %}"></script>
+		<script src="{% static 'web/js/slick.min.js' %}"></script>
+		<script src="{% static 'web/js/nouislider.min.js' %}"></script>
+		<script src="{% static 'web/js/jquery.zoom.min.js' %}"></script>
+		<script src="{% static 'web/js/main.js' %}"></script>
+        <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    {% if messages %}
+    {% for i in messages %}
+        {% if i.tags == 'success' %}
+            <script>
+                swal('{{ i }}', '', 'success');
+            </script>
+
+        {% elif i.tags == 'warning' %}
+            <script>
+                swal('{{ i }}', '', 'warning');
+            </script>
+
+        {% elif i.tags == 'info' %}
+            <script>
+                swal('{{ i }}', '', 'info');
+            </script>
+
+        {% else %}
+            <script>
+                swal('{{ i }}', '', 'error');
+            </script>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+	</body>
+</html>

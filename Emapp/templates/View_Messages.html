@@ -1,0 +1,63 @@
+{% extends 'index.html' %}
+{% block content %}
+
+<div class="container mt-5">
+  <h2 class="text-center mb-4">📩 Contact Messages</h2>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped align-middle text-center shadow-sm">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Contact</th>
+          <th>Subject</th>
+          <th>Message</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for msg in data %}
+        <tr>
+          <td>{{ msg.id }}</td>
+          <td>{{ msg.Name }}</td>
+          <td>{{ msg.Contact }}</td>
+          <td>{{ msg.Subject }}</td>
+          <td>{{ msg.Message|truncatechars:80 }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center text-muted">No messages found.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    {% if messages %}
+    {% for i in messages %}
+        {% if i.tags == 'success' %}
+            <script>
+                swal('{{ i }}', '', 'success');
+            </script>
+
+        {% elif i.tags == 'warning' %}
+            <script>
+                swal('{{ i }}', '', 'warning');
+            </script>
+
+        {% elif i.tags == 'info' %}
+            <script>
+                swal('{{ i }}', '', 'info');
+            </script>
+
+        {% else %}
+            <script>
+                swal('{{ i }}', '', 'error');
+            </script>
+        {% endif %}
+    {% endfor %}
+{% endif %}

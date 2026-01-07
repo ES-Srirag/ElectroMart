@@ -1,0 +1,126 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  {% load static %}
+  <head>
+    <!-- Title -->
+    <title>Login | Graindashboard UI Kit</title>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="{% static 'dashboard/public/img/favicon.ico' %}">
+
+    <!-- Template -->
+    <link rel="stylesheet" href="{% static 'dashboard/public/graindashboard/css/graindashboard.css' %}">
+  </head>
+
+  <body class="">
+
+    <main class="main">
+
+      <div class="content">
+
+			<div class="container-fluid pb-5">
+
+  <div class="row justify-content-md-center">
+    <div class="card-wrapper col-12 col-md-4 mt-5">
+
+      <!-- Logo / Brand -->
+      <div class="brand text-center mb-3">
+  <h1 style="font-weight: 800; letter-spacing: 1.5px;">
+  ELECTOMART
+</h1>
+
+</div>
+
+
+      <!-- Login Card -->
+      <div class="card">
+        <div class="card-body">
+
+          <h4 class="card-title text-center mb-4">Admin Login</h4>
+
+          <form action="{% url 'admin_login' %}" method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label for="username" class="form-label">Username</label>
+              <input type="text" class="form-control" name="username" id="username"
+                     placeholder="Enter your username" required>
+            </div>
+
+            <div class="mb-3">
+  <label for="password" class="form-label">Password</label>
+  <input type="password" class="form-control" name="password" id="password"
+         placeholder="Enter your password" required>
+</div>
+
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="remember"
+       onclick="togglePassword()">
+
+<label class="form-check-label" for="remember">
+  Show password
+</label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+              Log In
+            </button>
+
+          </form>
+
+        </div>
+      </div>
+
+
+
+    </div>
+  </div>
+
+</div>
+
+      </div>
+    </main>
+
+	<script src="{% static 'dashboard/public/graindashboard/js/graindashboard.js' %}"></script>
+    <script src="{% static 'dashboard/public/graindashboard/js/graindashboard.vendor.js' %}"></script>
+    <script>
+  function togglePassword() {
+    const pwd = document.getElementById("password");
+    pwd.type = pwd.type === "password" ? "text" : "password";
+  }
+</script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+    {% if messages %}
+    {% for i in messages %}
+        {% if i.tags == 'success' %}
+            <script>
+                swal('{{ i }}', '', 'success');
+            </script>
+
+        {% elif i.tags == 'warning' %}
+            <script>
+                swal('{{ i }}', '', 'warning');
+            </script>
+
+        {% elif i.tags == 'info' %}
+            <script>
+                swal('{{ i }}', '', 'info');
+            </script>
+
+        {% else %}
+            <script>
+                swal('{{ i }}', '', 'error');
+            </script>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+  </body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Checkout - Electro Ecommerce</title>
+
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,700" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'web/css/bootstrap.min.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'web/css/slick.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/slick-theme.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/nouislider.min.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/style.css' %}">
+
+</head>
+
+<body>
+
+<!-- MAIN HEADER -->
+<div id="header">
+    <div class="container">
+        <div class="row">
+
+            <!-- LOGO -->
+<div class="col-md-4 col-sm-4 col-xs-6">
+  <div class="header-logo">
+    <a href="{% url 'home_page' %}" class="logo" style="text-decoration: none;">
+      <h2 style="color: white; padding-top: 10px; margin-left: -8px;">
+        <i class="bi bi-cart-plus-fill" style="color: rgb(227, 41, 41); margin-right: 6px;"></i>
+        ELECTRO MART
+      </h2>
+    </a>
+  </div>
+</div>
+<!-- /LOGO -->
+
+
+            <!-- ACCOUNT / CART -->
+            <div class="col-md-8 col-sm-8 col-xs-6">
+                <div class="header-ctn pull-right">
+
+                    <!-- Login / Account -->
+                    <div>
+                        {% if request.session.Name %}
+                            <a href="{% url 'user_logout' %}">
+                                <i class="fa fa-user-o"></i>
+                                <span>Hi, {{ request.session.Name }}</span>
+                            </a>
+                        {% else %}
+                            <a href="{% url 'login' %}">
+                                <i class="fa fa-user-o"></i>
+                                <span>Login</span>
+                            </a>
+                        {% endif %}
+                    </div>
+                    <!-- /Login -->
+
+                    <!-- Cart -->
+                    <div>
+                        <a href="{% url 'add_cart' %}">
+                            <i class="fa fa-shopping-cart"></i>
+                            <span>Cart</span>
+                            <div class="qty">{{ cart_total }}</div>
+                        </a>
+                    </div>
+                    <!-- /Cart -->
+
+                    <!-- Mobile Menu Toggle -->
+                    <div class="menu-toggle">
+                        <a href="#">
+                            <i class="fa fa-bars"></i>
+                            <span>Menu</span>
+                        </a>
+                    </div>
+                    <!-- /Menu Toggle -->
+
+                </div>
+            </div>
+            <!-- /ACCOUNT -->
+
+        </div>
+    </div>
+</div>
+<!-- /MAIN HEADER -->
+
+
+    <!-- NAVIGATION -->
+    <nav id="navigation">
+        <div class="container">
+            <div id="responsive-nav">
+                <ul class="main-nav nav navbar-nav">
+                    <li><a href="{% url 'home_page' %}">Home</a></li>
+                    <li><a href="{% url 'about_page' %}">About us</a></li>
+
+                    <li class="dropdown">
+                        <a class="dropdown-toggle" data-toggle="dropdown">Categories</a>
+                        <ul class="dropdown-menu">
+                            {% for i in category %}
+                            <li><a href="{% url 'filtered_products' product_category=i.category_name %}">
+                                {{ i.category_name }}
+                            </a></li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+
+                    <li><a href="{% url 'popular_products' %}">Popular</a></li>
+                    <li><a href="{% url 'contact_us' %}">Contact us</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- /NAVIGATION -->
+
+<section style="padding:50px 0; background:#f7f7f7;">
+  <div class="container">
+
+    <h2 class="text-center" style="margin-bottom:50px; font-weight:700; font-size:32px;">Product Details</h2>
+
+    <div class="row">
+      <div class="col-lg-5 col-md-6 col-sm-12 col-lg-offset-3">
+
+        <!-- PRODUCT SUMMARY PANEL -->
+        <div class="panel panel-default" style="border-radius:6px; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+
+          <div class="panel-heading text-center" style="background:#337ab7; color:#fff; font-size:18px; font-weight:600; border-radius:6px 6px 0 0;">
+            Product Summary
+          </div>
+
+          <div class="panel-body" style="padding:30px; background:#fff;">
+            <h3 style="font-weight:600; margin-bottom:10px;">{{ product.name }}</h3>
+
+            <!-- Order Summary -->
+            <ul class="list-group" style="margin-bottom:25px;">
+              <li class="list-group-item clearfix">
+                Subtotal
+                <span class="pull-right">₹{{ subtotal }}</span>
+              </li>
+              <li class="list-group-item clearfix">
+                Delivery Charge
+                <span class="pull-right">₹{{ delivery_charge }}</span>
+              </li>
+              <li class="list-group-item clearfix" style="font-weight:700; background:#f1f1f1;">
+                Total
+                <span class="pull-right">₹{{ total }}</span>
+              </li>
+            </ul>
+
+            <!-- Payment / Purchase Options -->
+            <h4 style="margin-bottom:15px; font-weight:600;">Payment Options</h4>
+
+<form>
+              <div class="radio" style="margin-bottom:10px;">
+                <label>
+                  <input type="radio" name="payment_option" value="cod" required> Cash on Delivery
+                </label>
+              </div>
+
+              <div class="radio" style="margin-bottom:10px;">
+                <label>
+                  <input type="radio" name="payment_option" value="upi"> UPI
+                </label>
+              </div>
+
+              <div class="radio" style="margin-bottom:20px;">
+                <label>
+                  <input type="radio" name="payment_option" value="netbanking"> Net Banking
+                </label>
+              </div>
+
+              
+           <button class="btn btn-outline-dark">Proceed to payment</button>
+</form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+    <!-- JS -->
+    <script src="{% static 'web/js/jquery.min.js' %}"></script>
+    <script src="{% static 'web/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'web/js/slick.min.js' %}"></script>
+    <script src="{% static 'web/js/nouislider.min.js' %}"></script>
+    <script src="{% static 'web/js/jquery.zoom.min.js' %}"></script>
+    <script src="{% static 'web/js/main.js' %}"></script>
+    <script src="{% static 'dashboard/assets/js/plugin/sweetalert/sweetalert.min.js' %}"></script>
+
+            {% if messages %}
+    {% for i in messages %}
+        {% if i.tags == 'success' %}
+            <script>
+                swal('{{ i }}', '', 'success');
+            </script>
+
+        {% elif i.tags == 'warning' %}
+            <script>
+                swal('{{ i }}', '', 'warning');
+            </script>
+
+        {% elif i.tags == 'info' %}
+            <script>
+                swal('{{ i }}', '', 'info');
+            </script>
+
+        {% else %}
+            <script>
+                swal('{{ i }}', '', 'error');
+            </script>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+<script src="https://checkout.razorpay.com/v1/checkout.js"
+    data-key="rzp_test_0ib0jPwwZ7I1lT"
+    data-amount="{{payy_str}}"
+    data-currency="INR"
+    data-order_id="{{payment.order_id}}"
+    data-buttontext=""
+    data-name="Bookverse"
+    data-description="Your description"
+    data-image=""
+    data-prefill.name="abc"
+    data-prefill.email="abc@gmail.com"
+    data-theme.color="#002f8c"
+ >
+</script>
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+</script>
+            {% if messages %}
+    {% for i in messages %}
+        {% if i.tags == 'success' %}
+            <script>
+                swal('{{ i }}', '', 'success');
+            </script>
+
+        {% elif i.tags == 'warning' %}
+            <script>
+                swal('{{ i }}', '', 'warning');
+            </script>
+
+        {% elif i.tags == 'info' %}
+            <script>
+                swal('{{ i }}', '', 'info');
+            </script>
+
+        {% else %}
+            <script>
+                swal('{{ i }}', '', 'error');
+            </script>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+</body>
+</html>

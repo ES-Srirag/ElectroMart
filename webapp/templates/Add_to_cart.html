@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Electro - HTML Ecommerce Template</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500,700" rel="stylesheet">
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="{% static 'web/css/bootstrap.min.css' %}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'web/css/slick.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/slick-theme.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/nouislider.min.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/font-awesome.min.css' %}">
+    <link rel="stylesheet" href="{% static 'web/css/style.css' %}">
+</head>
+
+<body>
+
+<!-- MAIN HEADER -->
+<div id="header">
+    <div class="container">
+        <div class="row">
+
+           <!-- LOGO -->
+<div class="col-md-4 col-sm-4 col-xs-6">
+  <div class="header-logo">
+    <a href="{% url 'home_page' %}" class="logo" style="text-decoration: none;">
+      <h1 style="color: white; padding-top: 10px; margin-left: -8px;">
+        <i class="bi bi-cart-plus-fill" style="color: rgb(227, 41, 41); margin-right: 6px;"></i>
+        ELECTRO MART
+      </h1>
+    </a>
+  </div>
+</div>
+<!-- /LOGO -->
+
+
+            <!-- ACCOUNT / CART -->
+            <div class="col-md-8 col-sm-8 col-xs-6">
+                <div class="header-ctn pull-right">
+
+                    <!-- Login / Account -->
+                    <div>
+                        {% if request.session.Name %}
+                            <a href="{% url 'user_logout' %}">
+                                <i class="fa fa-user-o"></i>
+                                <span>Hi, {{ request.session.Name }}</span>
+                            </a>
+                        {% else %}
+                            <a href="{% url 'login' %}">
+                                <i class="fa fa-user-o"></i>
+                                <span>Login</span>
+                            </a>
+                        {% endif %}
+                    </div>
+                    <!-- /Login -->
+
+                    <!-- Cart -->
+                    <div>
+                        <a href="{% url 'add_cart' %}">
+                            <i class="fa fa-shopping-cart"></i>
+                            <span>Cart</span>
+                            <div class="qty">{{ cart_total }}</div>
+                        </a>
+                    </div>
+                    <!-- /Cart -->
+
+                    <!-- Mobile Menu Toggle -->
+                    <div class="menu-toggle">
+                        <a href="#">
+                            <i class="fa fa-bars"></i>
+                            <span>Menu</span>
+                        </a>
+                    </div>
+                    <!-- /Menu Toggle -->
+
+                </div>
+            </div>
+            <!-- /ACCOUNT -->
+
+        </div>
+    </div>
+</div>
+<!-- /MAIN HEADER -->
+
+
+<!-- NAVIGATION -->
+		<nav id="navigation">
+			<!-- container -->
+			<div class="container">
+				<!-- responsive-nav -->
+				<div id="responsive-nav">
+					<!-- NAV -->
+<ul class="main-nav nav navbar-nav">
+    <li><a href="{% url 'home_page' %}">Home</a></li>
+    <li><a href="{% url 'about_page' %}">About us</a></li>
+
+    <!-- Dropdown Menu -->
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            Categories <span class="caret"></span>
+        </a>
+        <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+            {% for i in category %}
+			<li><a href="{% url 'filtered_products' product_category=i.category_name %}">{{i.category_name}}</a></li>
+			{% endfor %}
+        </ul>
+    </li>
+
+    <li><a href="{% url 'popular_products' %}">Popular</a></li>
+    <li><a href="{% url 'contact_us' %}">Contact us</a></li>
+</ul>
+
+					<!-- /NAV -->
+				</div>
+				<!-- /responsive-nav -->
+			</div>
+			<!-- /container -->
+		</nav>
+		<!-- /NAVIGATION -->
+
+
+<div class="container" style="margin-top:50px; margin-bottom:50px;">
+
+  <!-- PAGE TITLE -->
+  <h2 class="text-center" style="margin-bottom:50px; font-weight:bold;">Your Cart</h2>
+
+  <div class="row">
+    <!-- CART TABLE -->
+    <div class="col-lg-8 col-md-8 col-sm-12">
+      <div class="panel panel-default" style="box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom:20px;">
+        <div class="panel-body" style="padding:0;">
+          <table class="table table-hover table-condensed" style="margin:0;">
+            <thead>
+              <tr class="text-center">
+                <th>Image</th>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Total</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in cart_items %}
+              <tr class="text-center">
+                <td>
+                  {% if item.Product_Image %}
+                  <img src="{{ item.Product_Image.url }}" alt="{{ item.Product }}" class="img-responsive img-rounded" style="max-width:60px; margin:0 auto;">
+                  {% else %}
+                  <span class="text-muted small">No Image</span>
+                  {% endif %}
+                </td>
+                <td class="text-left">
+                  <strong>{{ item.Product }}</strong><br>
+                  <small class="text-muted">Cart ID: {{ item.id }}</small>
+                </td>
+                <td>₹{{ item.Price }}</td>
+                <td>
+                  <div class="input-group" style="width:110px; margin:0 auto;">
+                    <span class="input-group-btn">
+                      <button class="btn btn-default btn-sm" type="button">−</button>
+                    </span>
+                    <input type="text" class="form-control input-sm text-center" value="{{ item.Quantity }}" readonly>
+                    <span class="input-group-btn">
+                      <button class="btn btn-default btn-sm" type="button">+</button>
+                    </span>
+                  </div>
+                </td>
+                <td class="text-success" style="font-weight:bold;">₹{{ item.TotalPrice }}</td>
+                <td>
+                  <a href="{% url 'remove_cart_item' item.id %}" class="btn btn-danger btn-sm">
+                     Remove
+                  </a>
+                </td>
+              </tr>
+              {% empty %}
+              <tr>
+                <td colspan="6" class="text-center" style="padding:40px 0; color:#999;">
+                  <span class="glyphicon glyphicon-shopping-cart" style="font-size:24px;"></span><br>
+                  Your cart is empty.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      
+
+      <!-- INFO PANEL -->
+      <div class="panel panel-default">
+        <div class="panel-body">
+<div class="panel panel-default">
+  <div class="panel-body text-center" style="height:100%;">
+    <i class="bi bi-exclamation-triangle-fill" style="color:#d9534f; margin-right:6px;"></i>
+      Important
+    </h5>
+    <p class="small text-muted">Review your cart carefully before proceeding to checkout.</p>
+  </div>
+</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CART TOTALS -->
+    <div class="col-lg-4 col-md-4 col-sm-12">
+      <div class="panel panel-default" style="box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+        <div class="panel-body">
+          <h4 class="text-center" style="margin-bottom:30px;">Cart Totals</h4>
+
+          <ul class="list-group">
+            <li class="list-group-item clearfix">
+              Subtotal:
+              <span class="pull-right">₹{{ subtotal }}</span>
+            </li>
+            <li class="list-group-item clearfix">
+              Delivery Charge:
+              <span class="pull-right">₹{{ delivery_charge }}</span>
+            </li>
+            <li class="list-group-item clearfix" style="border-top:2px solid #ddd; font-weight:bold;">
+              Total:
+              <span class="pull-right text-success">₹{{ total }}</span>
+            </li>
+          </ul>
+
+          <a href="{% url 'checkout' %}"
+   class="btn btn-lg btn-block"
+   style="margin-top:15px; background-color:#d9534f; border-color:#d9534f; color:#fff;">
+   Proceed to Checkout
+</a>
+
+      </div>
+    </div>
+  </div>
+</div>
+		
+
+    <!-- JS Files -->
+    <script src="{% static 'web/js/jquery.min.js' %}"></script>
+    <script src="{% static 'web/js/bootstrap.min.js' %}"></script>
+    <script src="{% static 'web/js/slick.min.js' %}"></script>
+    <script src="{% static 'web/js/nouislider.min.js' %}"></script>
+    <script src="{% static 'web/js/jquery.zoom.min.js' %}"></script>
+    <script src="{% static 'web/js/main.js' %}"></script>
+    <script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+
+</script>
+            {% if messages %}
+    {% for i in messages %}
+        {% if i.tags == 'success' %}
+            <script>
+                swal('{{ i }}', '', 'success');
+            </script>
+
+        {% elif i.tags == 'warning' %}
+            <script>
+                swal('{{ i }}', '', 'warning');
+            </script>
+
+        {% elif i.tags == 'info' %}
+            <script>
+                swal('{{ i }}', '', 'info');
+            </script>
+
+        {% else %}
+            <script>
+                swal('{{ i }}', '', 'error');
+            </script>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+</body>
+</html>
